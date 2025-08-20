@@ -1,0 +1,49 @@
+-- ✅ Your config
+getgenv().baldTeam = 1
+getgenv().koiTeam = 2
+getgenv().sealTeam = 3
+getgenv().eggPlace = {"Paradise Egg"}
+getgenv().petSell = {"Ostrich", "Peacock", "Scarlet Macaw", "Capybara"}
+getgenv().KG = 5
+getgenv().Age = 1
+getgenv().maxEgg = 8
+getgenv().autoPlaceEgg = true
+getgenv().farmEggs = true
+
+-- ✅ Add a TOGGLE button
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+local button = Instance.new("TextButton", gui)
+
+button.Size = UDim2.new(0, 140, 0, 45)
+button.Position = UDim2.new(0.5, -70, 0.8, 0)
+button.BackgroundColor3 = Color3.fromRGB(0, 170, 0) -- green (ON)
+button.TextColor3 = Color3.fromRGB(255, 255, 255)
+button.Text = "Farming: ON"
+button.Font = Enum.Font.SourceSansBold
+button.TextSize = 20
+button.Visible = true
+
+-- ✅ Toggle state
+getgenv().running = true
+
+button.MouseButton1Click:Connect(function()
+    getgenv().running = not getgenv().running
+    if getgenv().running then
+        button.Text = "Farming: ON"
+        button.BackgroundColor3 = Color3.fromRGB(0, 170, 0) -- green
+    else
+        button.Text = "Farming: OFF"
+        button.BackgroundColor3 = Color3.fromRGB(170, 0, 0) -- red
+    end
+end)
+
+-- ✅ Example farming loop
+task.spawn(function()
+    while true do
+        if getgenv().running and getgenv().farmEggs then
+            print("Farming eggs...") -- ⚡ Replace with your actual farm code
+        end
+        task.wait(1)
+    end
+end)
